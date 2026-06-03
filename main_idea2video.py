@@ -5,17 +5,28 @@ from pipelines.idea2video_pipeline import Idea2VideoPipeline
 # SET YOUR OWN IDEA, USER REQUIREMENT, AND STYLE HERE
 idea = \
     """
-A beaufitul fit woman with black hair, great butt and thigs is exercising in a
-gym surrounded by glass windows with a beautiful beach view on the outside.
-She is performing glute exercises that highlight her beautiful back and sexy outfit
-and showing the audience the proper form. Between the 3 different exercises she looks
-at the camera with a gorgeous look asking the viewer understood the proper form.
+A promotional video for a luxury sunset dinner cruise in Goa, India. As the
+golden sun dips toward the horizon over the Arabian Sea, a sleek white cruise
+boat decked with warm fairy lights glides along the calm Mandovi River past
+swaying palms and the Goan coastline. On the open upper deck, elegantly dressed
+guests are welcomed with garlands and a tropical welcome drink. They settle at
+candle-lit tables set with fine cloth and flowers, savouring a lavish buffet of
+fresh Goan seafood, grilled prawns, and local curries. A live band plays
+soulful music while couples and families laugh, toast with sparkling drinks, and
+dance under string lights as the sky turns from orange to deep purple. The
+camera lingers on smiling faces, clinking glasses, the glittering city lights of
+Panaji reflecting on the water, and a graceful dancer performing a traditional
+Goan folk dance. The video ends on the cruise gliding into the starlit night
+with the tagline feeling of an unforgettable evening on the water.
 """
 user_requirement = \
     """
-For adults, do not exceed 3 scenes. Each scene should be no more than 5 shots.
+An upbeat, family-friendly promotional / advertisement video. Do not exceed 3
+scenes (arrival & welcome aboard; the dinner, music and dancing at sunset; the
+night-time finale). Each scene should be no more than 5 shots. Keep the mood
+warm, romantic, and aspirational to make viewers want to book the cruise.
 """
-style = "Realistic, warm feel"
+style = "Cinematic, vibrant, warm golden-hour lighting, luxury travel advertisement"
 
 
 async def main():
