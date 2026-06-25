@@ -109,7 +109,14 @@ interfaces/     # Pydantic data models passed between agents
 utils/          # rate limiting, retries, image/video IO, provider presets, timer
 tests/          # unittest-based tests (offline, mocked)
 assets/         # README images
+promo_assets/   # committed source photos for specific promo runs (e.g. dinner_cruise/)
+readme.md / README_ZH.md / Communication.md   # docs (EN/ZH README + community QR codes)
 ```
+
+Note: `promo_assets/` holds checked-in *input* photos for a particular
+generation job (the current `main_idea2video.py` is wired to a Goa dinner-cruise
+promo). These are real committed assets — distinct from the gitignored
+`working_dir`/`.working_dir/` *output* artifacts.
 
 ### Pipelines (`pipelines/`)
 
@@ -166,12 +173,15 @@ alias of `VideoGeneratorOmniYunwuAPI` kept for backward compatibility.
 ### Interfaces (`interfaces/`)
 
 Pydantic models exchanged between stages: `CharacterInScene` /
-`CharacterInEvent` / `CharacterInNovel`, `Scene`, `Event`, `Camera`, `Frame`,
+`CharacterInEvent` / `CharacterInNovel`, `EnvironmentInScene` (slugline +
+setting description, in `environment.py`), `Scene`, `Event`, `Camera`, `Frame`,
 `ShotBriefDescription` / `ShotDescription`, and the IO wrappers `ImageOutput`
 (formats: `b64`/`url`/`pil`/`np`) and `VideoOutput` (formats: `url`/`bytes`).
 `ImageOutput.save(path)` / `VideoOutput.save(path)` dispatch to a
 `save_<fmt>` method. Field `description`/`examples` metadata in these models is
-significant — it feeds LLM format instructions, so keep it accurate.
+significant — it feeds LLM format instructions, so keep it accurate. Note
+`EnvironmentInScene` is defined but **not yet re-exported** from
+`interfaces/__init__.py` — import it from `interfaces.environment` directly.
 
 ### Utils (`utils/`)
 
